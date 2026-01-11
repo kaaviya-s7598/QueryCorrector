@@ -1,0 +1,11 @@
+com\querycorrector\service\QueryService.class
+com\querycorrector\service\SqlValidatorService.class
+com\querycorrector\model\QueryResponse$QueryResponseBuilder.class
+com\querycorrector\model\QueryRequest.class
+com\querycorrector\service\MongoValidatorService$ValidationResult.class
+com\querycorrector\service\MongoValidatorService.class
+com\querycorrector\util\QueryFormatter.class
+com\querycorrector\QueryCorrectorApplication$1.class
+com\querycorrector\controller\QueryController.class
+com\querycorrector\model\QueryResponse.class
+com\querycorrector\QueryCorrectorApplication.class

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QueryCorrector - SQL & MongoDB Query Validator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔍</span>
+                <h1>QueryCorrector</h1>
+            </div>
+            <p class="subtitle">Validate and fix your SQL & MongoDB queries instantly</p>
+        </header>
+
+        <main class="main-content">
+            <section class="input-section">
+                <div class="section-header">
+                    <h2>📝 Enter Your Query</h2>
+                    <div class="query-type-selector">
+                        <label for="queryType">Query Type:</label>
+                        <select id="queryType" class="query-type-dropdown">
+                            <option value="SQL">SQL</option>
+                            <option value="MONGODB">MongoDB</option>
+                        </select>
+                    </div>
+                </div>
+
+                <textarea 
+                    id="queryInput" 
+                    class="query-input" 
+                    placeholder="Paste your query here...&#10;&#10;Example SQL:&#10;SELECT * FROM users WHERE id = 1&#10;&#10;Example MongoDB:&#10;db.users.find({ age: { $gt: 18 } })"
+                    rows="10"
+                ></textarea>
+
+                <div class="button-container">
+                    <button id="checkQueryBtn" class="btn btn-primary">
+                        <span class="btn-icon">✓</span>
+                        Check Query
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <span class="btn-icon">✕</span>
+                        Clear
+                    </button>
+                </div>
+            </section>
+
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <h2>📊 Validation Results</h2>
+                </div>
+
+                <div id="statusBadge" class="status-badge"></div>
+
+                <div id="errorMessageBox" class="result-box" style="display: none;">
+                    <h3>❌ Error Details</h3>
+                    <div id="errorMessage" class="error-content"></div>
+                </div>
+
+                <div id="errorLineBox" class="result-box" style="display: none;">
+                    <h3>📍 Error Location</h3>
+                    <div id="errorLine" class="error-location"></div>
+                </div>
+
+                <div id="correctedQueryBox" class="result-box">
+                    <div class="result-box-header">
+                        <h3>✨ Corrected Query</h3>
+                        <button id="copyBtn" class="btn btn-copy">
+                            <span class="btn-icon">📋</span>
+                            Copy
+                        </button>
+                    </div>
+                    <pre id="correctedQuery" class="corrected-query"></pre>
+                </div>
+            </section>
+
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Analyzing your query...</p>
+            </div>
+        </main>
+
+        <section class="examples-section">
+            <h2>💡 Quick Examples</h2>
+            <div class="examples-grid">
+                <div class="example-card">
+                    <h3>SQL - Missing Semicolon</h3>
+                    <pre class="example-query">SELECT * FROM users</pre>
+                    <button class="btn btn-example" onclick="loadExample('SELECT * FROM users', 'SQL')">Try This</button>
+                </div>
+
+                <div class="example-card">
+                    <h3>SQL - Wrong Clause Order</h3>
+                    <pre class="example-query">SELECT * ORDER BY name FROM users;</pre>
+                    <button class="btn btn-example" onclick="loadExample('SELECT * ORDER BY name FROM users;', 'SQL')">Try This</button>
+                </div>
+
+                <div class="example-card">
+                    <h3>MongoDB - Missing Braces</h3>
+                    <pre class="example-query">db.users.find({ age: 25 )</pre>
+                    <button class="btn btn-example" onclick="loadExample('db.users.find({ age: 25 )', 'MONGODB')">Try This</button>
+                </div>
+
+                <div class="example-card">
+                    <h3>MongoDB - Invalid Format</h3>
+                    <pre class="example-query">users.find(age > 18)</pre>
+                    <button class="btn btn-example" onclick="loadExample('users.find(age > 18)', 'MONGODB')">Try This</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p> QueryCorrector v1.0</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
